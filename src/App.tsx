@@ -293,7 +293,7 @@ export default function App() {
         }}
         onPointerUp={() => setDragTarget(null)}
       >
-        <circle cx={svgPoint.x} cy={svgPoint.y} r="7" />
+        <circle cx={svgPoint.x} cy={svgPoint.y} r="10" />
         <text x={svgPoint.x + 12} y={svgPoint.y - 12}>
           {label}
         </text>

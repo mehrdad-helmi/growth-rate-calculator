@@ -2,6 +2,10 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   font-family: Inter, system-ui, sans-serif;
@@ -10,7 +14,8 @@ body {
 }
 
 .app {
-  max-width: 1200px;
+  width: 100%;
+  max-width: 1500px;
   margin: 0 auto;
   padding: 32px;
 }
@@ -18,6 +23,14 @@ body {
 h1,
 h2 {
   margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(24px, 4vw, 36px);
+}
+
+h2 {
+  font-size: clamp(20px, 3vw, 28px);
 }
 
 .panel,
@@ -29,6 +42,10 @@ h2 {
   border-radius: 16px;
   padding: 20px;
   margin-bottom: 20px;
+}
+
+.summary {
+  line-height: 1.6;
 }
 
 .summary p {
@@ -46,6 +63,7 @@ fieldset {
   border: 1px solid #4b5563;
   border-radius: 12px;
   padding: 12px;
+  min-width: 0;
 }
 
 legend {
@@ -59,25 +77,37 @@ label {
   gap: 6px;
   font-size: 13px;
   color: #d1d5db;
+  min-width: 0;
 }
 
 input {
   width: 100%;
-  padding: 8px 10px;
+  min-height: 42px;
+  padding: 9px 11px;
   border-radius: 8px;
   border: 1px solid #4b5563;
   background: #111827;
   color: white;
+  font-size: 16px;
+}
+
+input[readonly] {
+  color: #93c5fd;
+  cursor: default;
 }
 
 .editor {
   overflow-x: auto;
+  overflow-y: hidden;
+  padding: 28px;
+  -webkit-overflow-scrolling: touch;
 }
 
-svg {
+.editor svg {
   display: block;
-  max-width: 100%;
-  height: auto;
+  width: 1100px;
+  height: 700px;
+  max-width: none;
   touch-action: none;
 }
 
@@ -133,11 +163,12 @@ svg {
 
 .table-panel {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 table {
   width: 100%;
-  min-width: 1200px;
+  min-width: 1500px;
   border-collapse: collapse;
   font-size: 14px;
 }
@@ -147,6 +178,7 @@ td {
   border-bottom: 1px solid #374151;
   padding: 10px;
   text-align: right;
+  white-space: nowrap;
 }
 
 th {
@@ -155,39 +187,99 @@ th {
 
 td:first-child,
 th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
   text-align: left;
+  background: #1f2937;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .form-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 900px) {
   .app {
+    padding: 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .panel,
+  .editor,
+  .table-panel,
+  .summary {
     padding: 16px;
+    border-radius: 14px;
+  }
+
+  .editor {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 12px;
   }
 
   .form-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .panel,
+  .editor,
+  .table-panel,
+  .summary {
+    padding: 14px;
+    margin-bottom: 14px;
+    border-radius: 12px;
+  }
+
+  .editor {
+    padding: 12px;
+  }
+
+  .editor::before {
+    content: "Swipe horizontally to edit the full curve";
+    display: block;
+    margin-bottom: 10px;
+    color: #9ca3af;
+    font-size: 13px;
+  }
+
+  .editor svg {
+    width: 980px;
+    height: 624px;
+  }
+
+  table {
+    min-width: 1400px;
+    font-size: 13px;
+  }
+
+  th,
+  td {
+    padding: 8px;
+  }
+
+  .axis-label {
+    font-size: 12px;
   }
 }
 
-.app {
-  max-width: 1800px;
-  margin: 0 auto;
-  padding: 32px;
-}
+@media (max-width: 420px) {
+  .editor svg {
+    width: 900px;
+    height: 573px;
+  }
 
-.editor {
-  overflow-x: auto;
-  padding: 28px;
-}
-
-table {
-  width: 100%;
-  min-width: 1500px;
-  border-collapse: collapse;
-  font-size: 14px;
+  table {
+    min-width: 1300px;
+  }
 }
