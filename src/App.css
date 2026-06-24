@@ -1,0 +1,193 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background: #111827;
+  color: #f9fafb;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+.panel,
+.editor,
+.table-panel,
+.summary {
+  background: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.summary p {
+  margin-bottom: 0;
+  color: #d1d5db;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+fieldset {
+  border: 1px solid #4b5563;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+legend {
+  padding: 0 6px;
+  color: #d1d5db;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #d1d5db;
+}
+
+input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #4b5563;
+  background: #111827;
+  color: white;
+}
+
+.editor {
+  overflow-x: auto;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  touch-action: none;
+}
+
+.canvas-bg {
+  fill: #111827;
+}
+
+.axis {
+  stroke: #6b7280;
+  stroke-width: 1.5;
+}
+
+.axis-label {
+  fill: #9ca3af;
+  font-size: 13px;
+}
+
+.control-line {
+  stroke: #6b7280;
+  stroke-width: 1.5;
+  stroke-dasharray: 6 6;
+}
+
+.curve {
+  fill: none;
+  stroke: #38bdf8;
+  stroke-width: 4;
+}
+
+.handle circle {
+  stroke: white;
+  stroke-width: 2;
+}
+
+.handle text {
+  fill: white;
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.handle.draggable {
+  cursor: grab;
+}
+
+.handle.draggable circle {
+  fill: #f97316;
+}
+
+.handle.fixed circle {
+  fill: #10b981;
+}
+
+.table-panel {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 1200px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  border-bottom: 1px solid #374151;
+  padding: 10px;
+  text-align: right;
+}
+
+th {
+  color: #93c5fd;
+}
+
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .app {
+    padding: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.app {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+.editor {
+  overflow-x: auto;
+  padding: 28px;
+}
+
+table {
+  width: 100%;
+  min-width: 1500px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
